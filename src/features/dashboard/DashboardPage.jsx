@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 
 import ProgressBar from '../../components/common/ProgressBar'
+import { useNavigate } from 'react-router-dom'
 
 const stats = [
   {
@@ -49,6 +50,9 @@ const stats = [
 export default function DashboardPage({
   onNavigate,
 }) {
+
+    const navigate = useNavigate()
+
   return (
     <div className="mx-auto max-w-7xl space-y-8">
       {/* Welcome */}
@@ -127,7 +131,7 @@ export default function DashboardPage({
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <button
-                onClick={() => onNavigate('/javascript')}
+                onClick={() => navigate('/javascript')}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400"
               >
                 Start learning
@@ -195,7 +199,7 @@ export default function DashboardPage({
           </div>
 
           <button
-            onClick={() => onNavigate('/javascript')}
+            onClick={() => navigate('/javascript')}
             className="text-sm font-medium text-indigo-400 hover:text-indigo-300"
           >
             View module
@@ -222,7 +226,7 @@ export default function DashboardPage({
             </div>
 
             <button
-              onClick={() => onNavigate('/javascript')}
+              onClick={() => navigate('/javascript')}
               className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300 transition hover:border-indigo-500 hover:text-white"
             >
               Explore
