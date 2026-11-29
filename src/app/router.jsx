@@ -1,34 +1,24 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from 'react-router-dom'
 
-import AppLayout from "../components/layout/AppLayout";
-import DashboardPage from "../features/dashboard/DashboardPage";
+import AppLayout from '../components/layout/AppLayout'
+import DashboardPage from '../features/dashboard/DashboardPage'
+import QuizPage from '../features/quiz/QuizPage'
+import ModulePage from '../platforms/react-native/pages/ModulePage'
+import QuestionDetailPage from '../platforms/react-native/pages/QuestionDetailPage'
 
-import ModulePage from "../platforms/react-native/pages/ModulePage";
-
-function DashboardWrapper() {
-  return (
-    <AppLayout>
-      <DashboardPage />
-    </AppLayout>
-  );
+function withLayout(element) {
+  return <AppLayout>{element}</AppLayout>
 }
 
 export const router = createBrowserRouter(
   [
+    { path: '/', element: withLayout(<DashboardPage />) },
+    { path: '/javascript', element: withLayout(<ModulePage />) },
     {
-      path: "/",
-      element: <DashboardWrapper />,
+      path: '/javascript/questions/:questionId',
+      element: withLayout(<QuestionDetailPage />),
     },
-    {
-      path: "/javascript",
-      element: (
-        <AppLayout>
-          <ModulePage />
-        </AppLayout>
-      ),
-    },
+    { path: '/javascript/practice', element: withLayout(<QuizPage />) },
   ],
-  {
-    basename: import.meta.env.BASE_URL,
-  },
-);
+  { basename: import.meta.env.BASE_URL },
+)
