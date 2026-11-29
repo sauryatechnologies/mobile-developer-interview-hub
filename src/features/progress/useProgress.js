@@ -1,73 +1,82 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
-const STORAGE_KEY = "mobile-interview-hub-progress-v1";
+const STORAGE_KEY = 'mobile-interview-hub-progress-v1'
+const CHANGE_EVENT = 'learning-data-updated'
 
 function readProgress() {
+  if (typeof window === 'undefined') return {}
+
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : {};
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    const parsed = saved ? JSON.parse(saved) : {}
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? parsed
+      : {}
   } catch {
-    return {};
+    return {}
   }
 }
 
 export default function useProgress(moduleId) {
-  const [progress, setProgress] = useState(readProgress);
+  const [progress, setProgress] = useState(readProgress)
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
+      window.dispatchEvent(new Event(CHANGE_EVENT))
     } catch (error) {
-      console.error("Unable to save progress:", error);
+      console.error('Unable to save learning progress:', error)
     }
-  }, [progress]);
+  }, [progress])
 
-  const moduleProgress = progress[moduleId] || {};
+  useEffect(() => {
+    const syncFromStorage = (event) => {
+      if (event.key === STORAGE_KEY) setProgress(readProgress())
+    }
 
-  const toggleQuestion = useCallback(
-    (questionId) => {
-      setProgress((previous) => {
-        const currentModule = previous[moduleId] || {};
+    window.addEventListener('storage', syncFromStorage)
+    return () => window.removeEventListener('storage', syncFromStorage)
+  }, [])
 
-        return {
-          ...previous,
-          [moduleId]: {
-            ...currentModule,
-            [questionId]: !currentModule[questionId],
-          },
-        };
-      });
-    },
-    [moduleId],
-  );
+  const moduleProgress = useMemo(
+    () => progress[moduleId] || {},
+    [progress, moduleId],
+  )
+
+  const toggleQuestion = useCallback((questionId) => {
+    setProgress((previous) => {
+      const currentModule = previous[moduleId] || {}
+      const nextModule = { ...currentModule }
+
+      if (nextModule[questionId]) {
+        delete nextModule[questionId]
+      } else {
+        nextModule[questionId] = true
+      }
+
+      return { ...previous, [moduleId]: nextModule }
+    })
+  }, [moduleId])
 
   const isCompleted = useCallback(
     (questionId) => Boolean(moduleProgress[questionId]),
     [moduleProgress],
-  );
+  )
 
-  const getStats = useCallback(
-    (questions) => {
-      const total = questions.length;
+  const getStats = useCallback((questions) => {
+    const total = questions.length
+    const completed = questions.filter(
+      (question) => Boolean(moduleProgress[question.id]),
+    ).length
 
-      const completed = questions.filter(
-        (question) => moduleProgress[question.id],
-      ).length;
+    return {
+      total,
+      completed,
+      remaining: total - completed,
+      percentage: total ? Math.round((completed / total) * 100) : 0,
+      isCompleted: total > 0 && completed === total,
+    }
+  }, [moduleProgress])
 
-      return {
-        total,
-        completed,
-        remaining: total - completed,
-        percentage: total ? Math.round((completed / total) * 100) : 0,
-        isCompleted: total > 0 && completed === total,
-      };
-    },
-    [moduleProgress],
-  );
-
-  return {
-    toggleQuestion,
-    isCompleted,
-    getStats,
-  };
+  return { toggleQuestion, isCompleted, getStats }
 }
