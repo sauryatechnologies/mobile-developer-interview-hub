@@ -42,25 +42,23 @@ const navigation = [
   },
 ]
 
-export default function Sidebar({
-  activePath,
-  onNavigate,
-}) {
+export default function Sidebar({ activePath, onNavigate }) {
   return (
     <aside className="hidden w-64 shrink-0 border-r border-slate-800 bg-[#0d1424] lg:flex lg:flex-col">
-      {/* Logo */}
-      <div className="flex h-20 items-center gap-3 border-b border-slate-800 px-6">
+
+      {/* Logo and Author */}
+      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-slate-800 px-6">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
           <Brain size={22} className="text-white" />
         </div>
 
         <div>
           <h1 className="text-sm font-bold text-white">
-            Mobile Dev
+            Mobile Dev Guide
           </h1>
 
           <p className="text-xs text-slate-400">
-            Interview Hub
+            By Saurabh Chaudhari
           </p>
         </div>
       </div>
@@ -76,9 +74,7 @@ export default function Sidebar({
             <div className="space-y-1">
               {section.items.map((item) => {
                 const Icon = item.icon
-
-                const isActive =
-                  activePath === item.path
+                const isActive = activePath === item.path
 
                 return (
                   <button
@@ -107,8 +103,8 @@ export default function Sidebar({
         ))}
       </nav>
 
-      {/* Bottom section */}
-      <div className="border-t border-slate-800 p-4">
+      {/* Bottom Section */}
+      <div className="shrink-0 border-t border-slate-800 p-4">
         <button
           onClick={() => onNavigate('/settings')}
           className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-white"
@@ -117,6 +113,7 @@ export default function Sidebar({
           Settings
         </button>
 
+        {/* Learning Motivation */}
         <div className="mt-4 rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-4">
           <p className="text-sm font-semibold text-white">
             Keep learning!
@@ -124,6 +121,15 @@ export default function Sidebar({
 
           <p className="mt-1 text-xs leading-5 text-slate-400">
             Consistency is the key to mastering interviews.
+          </p>
+        </div>
+
+        {/* Copyright */}
+        <div className="mt-5 border-t border-slate-800 pt-4 text-center">
+          <p className="text-[10px] leading-5 text-slate-500">
+            © 2026 Saurabh Chaudhari.
+            <br />
+            All rights reserved.
           </p>
         </div>
       </div>
