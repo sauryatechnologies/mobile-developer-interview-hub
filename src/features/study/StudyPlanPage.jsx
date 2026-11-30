@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CalendarDays, Flame, Target, History, TrendingUp } from 'lucide-react'
-import { readActivity, STUDY_GOAL_KEY, SESSION_KEY } from '../activity/activity'
+import { ACTIVITY_CHANGE_EVENT, readActivity, STUDY_GOAL_KEY, SESSION_KEY } from '../activity/activity'
 
 function dayKey(date) {
   const value = new Date(date)
@@ -24,10 +24,19 @@ export default function StudyPlanPage() {
   const [activity, setActivity] = useState(readActivity)
   const [sessions, setSessions] = useState(readSessions)
   useEffect(() => {
-    const refresh = () => { setActivity(readActivity()); setSessions(readSessions()) }
+    const refresh = () => {
+      setActivity(readActivity())
+      setSessions(readSessions())
+      setGoal(readGoal())
+    }
     window.addEventListener('learning-data-updated', refresh)
+    window.addEventListener(ACTIVITY_CHANGE_EVENT, refresh)
     window.addEventListener('storage', refresh)
-    return () => { window.removeEventListener('learning-data-updated', refresh); window.removeEventListener('storage', refresh) }
+    return () => {
+      window.removeEventListener('learning-data-updated', refresh)
+      window.removeEventListener(ACTIVITY_CHANGE_EVENT, refresh)
+      window.removeEventListener('storage', refresh)
+    }
   }, [])
   const counts = useMemo(() => activity.reduce((map, item) => {
     const key = dayKey(item.date)

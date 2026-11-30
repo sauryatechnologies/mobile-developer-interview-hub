@@ -43,17 +43,16 @@ export default function InterviewModePage() {
   const [ratings, setRatings] = useState({})
   const [finished, setFinished] = useState(false)
 
-  const availableQuestions = useMemo(() => platformRegistry.flatMap((entry) => (
-    entry.questions
-      .filter((question) => moduleId === 'all' || entry.module.id === moduleId)
+  const availableQuestions = useMemo(() => platformRegistry
+    .filter((entry) => moduleId === 'all' || entry.module.id === moduleId)
+    .flatMap((entry) => entry.questions
       .filter((question) => difficulty === 'all' || question.difficulty === difficulty)
       .map((question) => ({
         ...question,
         moduleId: entry.module.id,
         moduleTitle: entry.module.title,
         route: entry.route,
-      }))
-  )), [moduleId, difficulty])
+      }))), [moduleId, difficulty])
 
   const current = session?.[index]
   const confidentCount = Object.values(ratings).filter((rating) => rating === 'confident').length

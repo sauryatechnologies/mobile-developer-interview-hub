@@ -86,7 +86,7 @@ export default function DashboardPage() {
     [selectedModuleId],
   )
 
-  const nextLearningItem = useMemo(() => {
+  const nextLearningItem = (() => {
     const progress = readProgress()
 
     for (const entry of visibleModules) {
@@ -103,7 +103,7 @@ export default function DashboardPage() {
     }
 
     return null
-  }, [visibleModules, stats.completedQuestions])
+  })()
 
   const isAllModules = selectedModuleId === ALL_MODULES_ID
 
