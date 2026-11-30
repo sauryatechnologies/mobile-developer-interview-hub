@@ -1,0 +1,98 @@
+export const typescriptQuizQuestions = [
+  {
+    id: 'quiz-ts-001',
+    question: "Which statement best describes TypeScript?",
+    options: [
+      { value: 'A', label: "A replacement runtime for JavaScript" },
+      { value: 'B', label: "A superset of JavaScript that adds static typing" },
+      { value: 'C', label: "A UI framework" },
+      { value: 'D', label: "A database language" },
+    ],
+    correctAnswer: 'B',
+    explanation: "TypeScript adds a static type system and is typically compiled or transpiled to JavaScript.",
+  },
+  {
+    id: 'quiz-ts-002',
+    question: "What does TypeScript infer for let label = \"Home\"?",
+    options: [
+      { value: 'A', label: "number" },
+      { value: 'B', label: "any" },
+      { value: 'C', label: "string" },
+      { value: 'D', label: "unknown" },
+    ],
+    correctAnswer: 'C',
+    explanation: "The initializer lets TypeScript infer that label is a string.",
+  },
+  {
+    id: 'quiz-ts-003',
+    question: "Which type can represent either a string or a number?",
+    options: [
+      { value: 'A', label: "string & number" },
+      { value: 'B', label: "string | number" },
+      { value: 'C', label: "string + number" },
+      { value: 'D', label: "string / number" },
+    ],
+    correctAnswer: 'B',
+    explanation: "A union type uses | to allow one of the listed types.",
+  },
+  {
+    id: 'quiz-ts-004',
+    question: "Which utility type makes every property optional?",
+    options: [
+      { value: 'A', label: "Required<T>" },
+      { value: 'B', label: "Readonly<T>" },
+      { value: 'C', label: "Partial<T>" },
+      { value: 'D', label: "Pick<T, K>" },
+    ],
+    correctAnswer: 'C',
+    explanation: "Partial<T> constructs a type with all properties of T optional.",
+  },
+  {
+    id: 'quiz-ts-005',
+    question: "What is the main purpose of a generic type parameter?",
+    options: [
+      { value: 'A', label: "Disable type checking" },
+      { value: 'B', label: "Make reusable code work with different types while preserving type information" },
+      { value: 'C', label: "Convert TypeScript to CSS" },
+      { value: 'D', label: "Make every value nullable" },
+    ],
+    correctAnswer: 'B',
+    explanation: "Generics parameterize types and preserve input/output relationships in reusable functions and components.",
+  },
+  {
+    id: 'quiz-ts-006',
+    question: "What does typeof value === \"string\" help TypeScript do?",
+    options: [
+      { value: 'A', label: "Type assertion" },
+      { value: 'B', label: "Type narrowing" },
+      { value: 'C', label: "Type erasure" },
+      { value: 'D', label: "Declaration merging" },
+    ],
+    correctAnswer: 'B',
+    explanation: "A typeof check narrows a union to its string member in that branch.",
+  },
+  {
+    id: 'quiz-ts-007',
+    question: "Which React state declaration supports a User value or null?",
+    options: [
+      { value: 'A', label: "useState<User>(null)" },
+      { value: 'B', label: "useState<User | null>(null)" },
+      { value: 'C', label: "useState<null>(user)" },
+      { value: 'D', label: "useState<any | never>(null)" },
+    ],
+    correctAnswer: 'B',
+    explanation: "The union User | null models the initial empty state and a later User value.",
+  },
+  {
+    id: 'quiz-ts-008',
+    question: "Which type is intended for an impossible value in exhaustive checks?",
+    options: [
+      { value: 'A', label: "any" },
+      { value: 'B', label: "unknown" },
+      { value: 'C', label: "never" },
+      { value: 'D', label: "object" },
+    ],
+    correctAnswer: 'C',
+    explanation: "never represents a value that should not exist, making it useful for exhaustive switch checks.",
+  },
+]

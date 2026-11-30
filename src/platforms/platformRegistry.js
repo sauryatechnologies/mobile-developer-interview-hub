@@ -1,6 +1,9 @@
 import { javascriptModule } from './react-native/data/modules/javascript/module'
 import { javascriptQuestions } from './react-native/data/modules/javascript/questions'
 import { javascriptQuizQuestions } from './react-native/data/modules/javascript/quizQuestions'
+import { typescriptModule } from './react-native/data/modules/typescript/module'
+import { typescriptQuestions } from './react-native/data/modules/typescript/questions'
+import { typescriptQuizQuestions } from './react-native/data/modules/typescript/quizQuestions'
 import { reactNativeModule } from './react-native/data/modules/react-native/module'
 import { reactNativeQuestions } from './react-native/data/modules/react-native/questions'
 import { reactNativeQuizQuestions } from './react-native/data/modules/react-native/quizQuestions'
@@ -21,6 +24,12 @@ export const platformRegistry = [
     questions: javascriptQuestions,
     quizQuestions: javascriptQuizQuestions,
     route: '/javascript',
+  },
+  {
+    module: typescriptModule,
+    questions: typescriptQuestions,
+    quizQuestions: typescriptQuizQuestions,
+    route: '/typescript',
   },
   {
     module: reactNativeModule,

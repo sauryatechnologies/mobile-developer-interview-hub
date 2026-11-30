@@ -19,6 +19,7 @@ function withLayout(element) {
   return <AppLayout>{element}</AppLayout>
 }
 
+const typescriptEntry = getPlatformById('typescript-fundamentals')
 const nativeIosEntry = getPlatformById('native-ios-fundamentals')
 const androidEntry = getPlatformById('android-fundamentals')
 const flutterEntry = getPlatformById('flutter-fundamentals')
@@ -30,6 +31,10 @@ export const router = createBrowserRouter(
     { path: '/javascript', element: withLayout(<ModulePage />) },
     { path: '/javascript/questions/:questionId', element: withLayout(<QuestionDetailPage />) },
     { path: '/javascript/practice', element: withLayout(<QuizPage />) },
+
+    { path: '/typescript', element: withLayout(<PlatformModulePage entry={typescriptEntry} />) },
+    { path: '/typescript/questions/:questionId', element: withLayout(<PlatformQuestionDetailPage moduleId="typescript-fundamentals" />) },
+    { path: '/typescript/practice', element: withLayout(<PlatformQuizPage moduleId="typescript-fundamentals" />) },
 
     { path: '/react', element: withLayout(<ComingSoonPage />) },
     { path: '/react-native', element: withLayout(<ReactNativeModulePage />) },
@@ -49,7 +54,6 @@ export const router = createBrowserRouter(
     { path: '/flutter/practice', element: withLayout(<PlatformQuizPage moduleId="flutter-fundamentals" />) },
 
     { path: '/settings', element: withLayout(<ComingSoonPage />) },
-    { path: '/typescript', element: withLayout(<ComingSoonPage />) },
     { path: '/nodejs', element: withLayout(<ComingSoonPage />) },
     { path: '*', element: withLayout(<ComingSoonPage />) },
   ],
