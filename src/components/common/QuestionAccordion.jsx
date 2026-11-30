@@ -111,7 +111,7 @@ export default function QuestionAccordion({
           {question.code && (
             <div className="mt-4">
               <h3 className="mb-3 text-sm font-semibold text-indigo-400">Code example</h3>
-              <CodeBlock code={question.code} language="jsx" />
+              <CodeBlock code={question.code} language={question.language || "jsx"} />
             </div>
           )}
 
@@ -124,11 +124,13 @@ export default function QuestionAccordion({
             </div>
           )}
 
-          {question.reactNativeRelevance && (
+          {(question.platformNote || question.reactNativeRelevance) && (
             <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-              <h3 className="text-sm font-semibold text-white">React Native relevance</h3>
+              <h3 className="text-sm font-semibold text-white">
+                {question.platformNote ? 'Platform relevance' : 'React Native relevance'}
+              </h3>
               <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-400">
-                {question.reactNativeRelevance}
+                {question.platformNote || question.reactNativeRelevance}
               </p>
             </div>
           )}

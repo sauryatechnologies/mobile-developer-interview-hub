@@ -6,6 +6,10 @@ export default function CodeBlock({
   code = '',
   language = 'javascript',
 }) {
+  const prismLanguage = ['swift', 'kotlin', 'dart'].includes(language)
+    ? 'javascript'
+    : language
+
   return (
     <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
       <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
@@ -18,7 +22,7 @@ export default function CodeBlock({
       <Highlight
         theme={themes.vsDark}
         code={code.trim()}
-        language={language}
+        language={prismLanguage}
       >
         {({
           className,
