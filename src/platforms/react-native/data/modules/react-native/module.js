@@ -1,6 +1,6 @@
 export const reactNativeModule = {
   id: "react-native-fundamentals",
-  title: "React Native",
+  title: "React Native Fundamentals",
   description:
     "Focused interview and practical questions across 15 core React Native topics (5 questions per topic).",
   platform: "react-native",

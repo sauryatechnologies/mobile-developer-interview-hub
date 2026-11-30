@@ -1,6 +1,6 @@
 export const typescriptModule = {
   id: 'typescript-fundamentals',
-  title: 'TypeScript',
+  title: 'TypeScript Fundamentals',
   description:
     'Learn TypeScript concepts commonly used in React Native projects, from typing props and state to generics and API models.',
   platform: 'typescript',

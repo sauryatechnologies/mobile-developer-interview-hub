@@ -2,7 +2,7 @@
 export const javascriptModule = {
   id: 'javascript-fundamentals',
 
-  title: 'JavaScript',
+  title: 'JavaScript Fundamentals',
 
   description:
     'Master JavaScript concepts frequently asked in React Native interviews.',

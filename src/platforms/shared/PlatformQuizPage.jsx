@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { getPlatformById } from '../platformRegistry'
+import { recordActivity } from '../../features/activity/activity'
 
 export default function PlatformQuizPage({ moduleId }) {
   const navigate = useNavigate()
@@ -26,10 +27,12 @@ export default function PlatformQuizPage({ moduleId }) {
     setAnswers(updatedAnswers)
 
     if (currentIndex === totalQuestions - 1) {
-      setFinalScore(quizQuestions.reduce(
+      const score = quizQuestions.reduce(
         (total, question) => total + (updatedAnswers[question.id] === question.correctAnswer ? 1 : 0),
         0,
-      ))
+      )
+      setFinalScore(score)
+      recordActivity('quiz-completed', { moduleId, score, total: totalQuestions })
       setFinished(true)
       return
     }
