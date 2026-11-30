@@ -1,7 +1,6 @@
 
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-
 import Sidebar from './Sidebar'
 import Header from './Header'
 import {
@@ -102,6 +101,38 @@ export default function AppLayout({ children }) {
         <main className="flex-1 p-5 sm:p-8">
           {children}
         </main>
+
+        <footer className="border-t border-slate-800 bg-[#0b1120] px-5 py-6 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-slate-200">
+                Designed & developed by Saurabh M. Chaudhari
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Your companion for mobile development interview preparation.
+              </p>
+            </div>
+
+            <nav aria-label="Creator links" className="flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.linkedin.com/in/saurabh-chaudhari-56843b1a2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-slate-400 underline-offset-4 transition hover:text-sky-400 hover:underline"
+              >
+                Connect on LinkedIn ↗
+              </a>
+              <a
+                href="https://sauryatechnologies.github.io/saurabh-portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-slate-400 underline-offset-4 transition hover:text-indigo-300 hover:underline"
+              >
+                View Portfolio ↗
+              </a>
+            </nav>
+          </div>
+        </footer>
       </div>
     </div>
   )
