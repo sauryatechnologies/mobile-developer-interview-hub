@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getDashboardStats } from './dashboardStats'
 
-export default function useDashboardStats() {
-  const [stats, setStats] = useState(getDashboardStats)
+export default function useDashboardStats(selectedModuleId = 'all') {
+  const [stats, setStats] = useState(() => getDashboardStats(selectedModuleId))
 
   useEffect(() => {
-    const refresh = () => setStats(getDashboardStats())
+    const refresh = () => setStats(getDashboardStats(selectedModuleId))
 
+    refresh()
     window.addEventListener('learning-data-updated', refresh)
     window.addEventListener('storage', refresh)
 
@@ -14,7 +15,7 @@ export default function useDashboardStats() {
       window.removeEventListener('learning-data-updated', refresh)
       window.removeEventListener('storage', refresh)
     }
-  }, [])
+  }, [selectedModuleId])
 
   return stats
 }

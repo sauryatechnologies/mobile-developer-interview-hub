@@ -1,10 +1,21 @@
 import { javascriptModule } from '../../platforms/react-native/data/modules/javascript/module'
 import { javascriptQuestions } from '../../platforms/react-native/data/modules/javascript/questions'
+import { reactNativeModule } from '../../platforms/react-native/data/modules/react-native/module'
+import { reactNativeQuestions } from '../../platforms/react-native/data/modules/react-native/questions'
 
 const PROGRESS_KEY = 'mobile-interview-hub-progress-v1'
 const BOOKMARKS_KEY = 'mobile-interview-hub-bookmarks-v1'
 
+export const dashboardModules = [
+  { module: javascriptModule, questions: javascriptQuestions, route: '/javascript' },
+  { module: reactNativeModule, questions: reactNativeQuestions, route: '/react-native' },
+]
+
+export const ALL_MODULES_ID = 'all'
+
 function readJson(key, fallback) {
+  if (typeof window === 'undefined') return fallback
+
   try {
     const value = window.localStorage.getItem(key)
     return value ? JSON.parse(value) : fallback
@@ -13,46 +24,56 @@ function readJson(key, fallback) {
   }
 }
 
-export function getDashboardStats() {
-  if (typeof window === 'undefined') {
-    return {
-      totalQuestions: javascriptQuestions.length,
-      completedQuestions: 0,
-      bookmarkedQuestions: 0,
-      progressPercentage: 0,
-      completedTopics: 0,
-      totalTopics: javascriptModule.topics.length,
-      achievements: 0,
-    }
-  }
-
-  const progress = readJson(PROGRESS_KEY, {})
-  const bookmarks = readJson(BOOKMARKS_KEY, [])
-  const moduleProgress = progress?.[javascriptModule.id] || {}
-
-  const completedQuestions = javascriptQuestions.filter(
-    (question) => Boolean(moduleProgress[question.id]),
-  ).length
-
-  const completedTopics = javascriptModule.topics.filter((topic) =>
-    topic.questionIds.length > 0 &&
-    topic.questionIds.every((id) => Boolean(moduleProgress[id])),
-  ).length
-
-  const achievementThresholds = [1, 5, 10, javascriptQuestions.length]
-  const achievements = achievementThresholds.filter(
-    (threshold) => completedQuestions >= threshold,
+function getModuleStats(entry, progress) {
+  const moduleProgress = progress?.[entry.module.id] || {}
+  const totalQuestions = entry.questions.length
+  const completedQuestions = entry.questions.filter((question) => Boolean(moduleProgress[question.id])).length
+  const completedTopics = entry.module.topics.filter((topic) =>
+    topic.questionIds.length > 0 && topic.questionIds.every((id) => Boolean(moduleProgress[id])),
   ).length
 
   return {
-    totalQuestions: javascriptQuestions.length,
+    moduleId: entry.module.id,
+    moduleTitle: entry.module.title,
+    totalQuestions,
     completedQuestions,
-    bookmarkedQuestions: Array.isArray(bookmarks) ? bookmarks.length : 0,
-    progressPercentage: javascriptQuestions.length
-      ? Math.round((completedQuestions / javascriptQuestions.length) * 100)
-      : 0,
+    remainingQuestions: totalQuestions - completedQuestions,
+    progressPercentage: totalQuestions ? Math.round((completedQuestions / totalQuestions) * 100) : 0,
     completedTopics,
-    totalTopics: javascriptModule.topics.length,
+    totalTopics: entry.module.topics.length,
+  }
+}
+
+export function getDashboardStats(selectedModuleId = ALL_MODULES_ID) {
+  const progress = readJson(PROGRESS_KEY, {})
+  const bookmarks = readJson(BOOKMARKS_KEY, [])
+  const selectedEntries = selectedModuleId === ALL_MODULES_ID
+    ? dashboardModules
+    : dashboardModules.filter((entry) => entry.module.id === selectedModuleId)
+  const moduleStats = selectedEntries.map((entry) => getModuleStats(entry, progress))
+
+  const totalQuestions = moduleStats.reduce((sum, item) => sum + item.totalQuestions, 0)
+  const completedQuestions = moduleStats.reduce((sum, item) => sum + item.completedQuestions, 0)
+  const totalTopics = moduleStats.reduce((sum, item) => sum + item.totalTopics, 0)
+  const completedTopics = moduleStats.reduce((sum, item) => sum + item.completedTopics, 0)
+  const selectedQuestionIds = new Set(selectedEntries.flatMap((entry) => entry.questions.map((question) => question.id)))
+  const bookmarkedQuestions = Array.isArray(bookmarks)
+    ? bookmarks.filter((id) => selectedQuestionIds.has(id)).length
+    : 0
+  const achievementThresholds = [...new Set([1, 5, 10, totalQuestions].filter((value) => value > 0))]
+  const achievements = achievementThresholds.filter((threshold) => completedQuestions >= threshold).length
+
+  return {
+    totalQuestions,
+    completedQuestions,
+    bookmarkedQuestions,
+    progressPercentage: totalQuestions ? Math.round((completedQuestions / totalQuestions) * 100) : 0,
+    completedTopics,
+    totalTopics,
     achievements,
+    moduleStats,
+    selectedModuleTitle: selectedModuleId === ALL_MODULES_ID
+      ? 'All learning modules'
+      : selectedEntries[0]?.module.title || 'Learning module',
   }
 }
