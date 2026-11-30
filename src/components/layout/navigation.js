@@ -6,6 +6,11 @@ import {
   Smartphone,
   Layers3,
   Settings,
+  Mic2,
+  Bookmark,
+  RotateCcw,
+  CalendarCheck,
+  Search,
 } from 'lucide-react'
 
 import { dashboardModules } from '../../features/dashboard/dashboardStats'
@@ -35,6 +40,16 @@ export const navigationSections = [
       icon: moduleIcons[module.icon] || BookOpen,
       path: route,
     })),
+  },
+  {
+    title: 'Preparation',
+    items: [
+      { label: 'Question Explorer', icon: Search, path: '/explore' },
+      { label: 'Interview Simulator', icon: Mic2, path: '/interview' },
+      { label: 'Revision Center', icon: RotateCcw, path: '/revision' },
+      { label: 'Bookmarks', icon: Bookmark, path: '/bookmarks' },
+      { label: 'Study Plan', icon: CalendarCheck, path: '/study-plan' },
+    ],
   },
 ]
 

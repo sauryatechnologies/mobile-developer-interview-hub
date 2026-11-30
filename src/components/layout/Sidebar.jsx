@@ -29,7 +29,7 @@ export default function Sidebar({ activePath, onNavigate }) {
 
         <div>
           <h1 className="text-sm font-bold text-white">
-            Mobile Dev Guide
+            Mobile Developer Hub
           </h1>
 
           <p className="text-xs text-slate-400">

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { recordActivity } from '../activity/activity'
 
 const STORAGE_KEY = 'mobile-interview-hub-progress-v1'
 const CHANGE_EVENT = 'learning-data-updated'
@@ -56,7 +57,11 @@ export default function useProgress(moduleId) {
 
       return { ...previous, [moduleId]: nextModule }
     })
-  }, [moduleId])
+
+    if (!moduleProgress[questionId]) {
+      recordActivity('question-completed', { moduleId, questionId })
+    }
+  }, [moduleId, moduleProgress])
 
   const isCompleted = useCallback(
     (questionId) => Boolean(moduleProgress[questionId]),

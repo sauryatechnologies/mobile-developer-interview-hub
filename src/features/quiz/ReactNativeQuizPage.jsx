@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react'
+import { recordActivity } from '../activity/activity'
 import { reactNativeQuizQuestions } from '../../platforms/react-native/data/modules/react-native/quizQuestions'
 
 export default function ReactNativeQuizPage() {
@@ -29,6 +30,7 @@ export default function ReactNativeQuizPage() {
         0,
       )
       setFinalScore(score)
+      recordActivity('quiz-completed', { moduleId: 'react-native-fundamentals', score, total: totalQuestions })
       setFinished(true)
       return
     }

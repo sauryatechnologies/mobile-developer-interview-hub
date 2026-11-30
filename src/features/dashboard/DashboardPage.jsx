@@ -155,6 +155,23 @@ export default function DashboardPage() {
         </div>
       </section>
 
+      {/* Interview preparation shortcuts */}
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { title: 'Interview Simulator', description: 'Practice randomized interview questions.', path: '/interview', action: 'Start practicing', icon: '🎙️' },
+          { title: 'Revision Center', description: 'Revisit questions that need more work.', path: '/revision', action: 'Review weak areas', icon: '🔁' },
+          { title: 'Bookmarks', description: 'Return to your saved interview questions.', path: '/bookmarks', action: 'View saved questions', icon: '🔖' },
+          { title: 'Study Plan', description: 'Set daily goals and track consistency.', path: '/study-plan', action: 'View analytics', icon: '📅' },
+        ].map((item) => (
+          <button key={item.path} onClick={() => navigate(item.path)} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-left transition hover:border-indigo-500/50 hover:bg-slate-900">
+            <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+            <h2 className="mt-3 font-semibold text-white">{item.title}</h2>
+            <p className="mt-1 min-h-10 text-xs leading-5 text-slate-400">{item.description}</p>
+            <span className="mt-4 inline-block text-xs font-semibold text-indigo-300">{item.action} →</span>
+          </button>
+        ))}
+      </section>
+
       {/* Statistics */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statConfig.map((stat) => {
