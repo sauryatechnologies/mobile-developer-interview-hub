@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Trophy,
   ArrowRight,
-  Layers3,
   Bookmark,
   Filter,
   Target,
@@ -86,7 +85,7 @@ export default function DashboardPage() {
     [selectedModuleId],
   )
 
-  const nextLearningItem = useMemo(() => {
+  const nextLearningItem = (() => {
     const progress = readProgress()
 
     for (const entry of visibleModules) {
@@ -103,9 +102,7 @@ export default function DashboardPage() {
     }
 
     return null
-  }, [visibleModules, stats.completedQuestions])
-
-  const isAllModules = selectedModuleId === ALL_MODULES_ID
+  })()
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 pb-10">
@@ -376,73 +373,6 @@ export default function DashboardPage() {
             )
           })}
         </div>
-      </section>
-
-      {/* Topic analytics */}
-      <section className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6 sm:p-7">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="rounded-xl bg-cyan-500/10 p-3">
-            <Layers3 size={21} className="text-cyan-400" />
-          </div>
-
-          <div>
-            <h2 className="text-xl font-bold text-white">
-              Topic-wise progress
-            </h2>
-
-            <p className="mt-1 text-sm text-slate-400">
-              Track completed questions within each topic.
-            </p>
-          </div>
-        </div>
-
-        {stats.topicStats.length > 0 ? (
-          <div className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
-            {stats.topicStats.map((topic) => (
-              <div
-                key={`${topic.moduleId}-${topic.topicId}`}
-                className="min-w-0"
-              >
-                <div className="mb-2 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="truncate text-sm font-medium text-white">
-                      {topic.topicTitle}
-                    </h3>
-
-                    {isAllModules && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        {topic.moduleTitle}
-                      </p>
-                    )}
-                  </div>
-
-                  <span className="shrink-0 text-sm font-semibold text-indigo-300">
-                    {topic.progressPercentage}%
-                  </span>
-                </div>
-
-                <ProgressBar
-                  progress={topic.progressPercentage}
-                  height="h-2"
-                />
-
-                <div className="mt-2 flex justify-between text-xs text-slate-500">
-                  <span>
-                    {topic.completedQuestions} of {topic.totalQuestions} completed
-                  </span>
-
-                  <span>
-                    {topic.remainingQuestions} remaining
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-sm text-slate-400">
-            No topic information is available for this module.
-          </p>
-        )}
       </section>
 
       {/* Continue learning */}

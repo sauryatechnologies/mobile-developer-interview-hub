@@ -29,11 +29,23 @@ export default function useBookmarks() {
 
   useEffect(() => {
     const syncFromStorage = (event) => {
-      if (event.key === STORAGE_KEY) setBookmarks(readBookmarks())
+      if (event.type === 'storage' && event.key && event.key !== STORAGE_KEY) return
+
+      const nextBookmarks = readBookmarks()
+      setBookmarks((previous) => (
+        previous.length === nextBookmarks.length
+          && previous.every((id, index) => id === nextBookmarks[index])
+          ? previous
+          : nextBookmarks
+      ))
     }
 
     window.addEventListener('storage', syncFromStorage)
-    return () => window.removeEventListener('storage', syncFromStorage)
+    window.addEventListener(CHANGE_EVENT, syncFromStorage)
+    return () => {
+      window.removeEventListener('storage', syncFromStorage)
+      window.removeEventListener(CHANGE_EVENT, syncFromStorage)
+    }
   }, [])
 
   const toggleBookmark = useCallback((questionId) => {

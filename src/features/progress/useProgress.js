@@ -32,11 +32,22 @@ export default function useProgress(moduleId) {
 
   useEffect(() => {
     const syncFromStorage = (event) => {
-      if (event.key === STORAGE_KEY) setProgress(readProgress())
+      if (event.type === 'storage' && event.key && event.key !== STORAGE_KEY) return
+
+      const nextProgress = readProgress()
+      setProgress((previous) => (
+        JSON.stringify(previous) === JSON.stringify(nextProgress)
+          ? previous
+          : nextProgress
+      ))
     }
 
     window.addEventListener('storage', syncFromStorage)
-    return () => window.removeEventListener('storage', syncFromStorage)
+    window.addEventListener(CHANGE_EVENT, syncFromStorage)
+    return () => {
+      window.removeEventListener('storage', syncFromStorage)
+      window.removeEventListener(CHANGE_EVENT, syncFromStorage)
+    }
   }, [])
 
   const moduleProgress = useMemo(

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, CheckCircle2, Search } from 'lucide-react'
 import { platformRegistry } from '../../platforms/platformRegistry'
@@ -8,6 +8,16 @@ export default function RevisionPage() {
   const navigate = useNavigate()
   const [queue, setQueue] = useState(readReviewQueue)
   const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    const refreshQueue = () => setQueue(readReviewQueue())
+    window.addEventListener('learning-data-updated', refreshQueue)
+    window.addEventListener('storage', refreshQueue)
+    return () => {
+      window.removeEventListener('learning-data-updated', refreshQueue)
+      window.removeEventListener('storage', refreshQueue)
+    }
+  }, [])
   const questions = useMemo(() => {
     const lookup = new Map()
     platformRegistry.forEach((entry) => entry.questions.forEach((question) => {

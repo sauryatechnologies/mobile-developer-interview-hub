@@ -1,4 +1,5 @@
 const ACTIVITY_KEY = 'mobile-interview-hub-activity-v1'
+export const ACTIVITY_CHANGE_EVENT = 'activity-data-updated'
 export const STUDY_GOAL_KEY = 'mobile-interview-hub-daily-goal-v1'
 export const SESSION_KEY = 'mobile-interview-hub-sessions-v1'
 export const REVIEW_KEY = 'mobile-interview-hub-review-v1'
@@ -28,7 +29,7 @@ export function recordActivity(kind = 'study', details = {}) {
   })
   try {
     window.localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activity.slice(-500)))
-    window.dispatchEvent(new Event('learning-data-updated'))
+    window.dispatchEvent(new Event(ACTIVITY_CHANGE_EVENT))
   } catch (error) {
     console.error('Unable to save learning activity:', error)
   }
