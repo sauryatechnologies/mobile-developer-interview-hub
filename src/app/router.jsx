@@ -9,6 +9,9 @@ import QuizPage from '../features/quiz/QuizPage'
 
 import ModulePage from '../platforms/react-native/pages/ModulePage'
 import QuestionDetailPage from '../platforms/react-native/pages/QuestionDetailPage'
+import ReactNativeModulePage from '../platforms/react-native/pages/ReactNativeModulePage'
+import ReactNativeQuestionDetailPage from '../platforms/react-native/pages/ReactNativeQuestionDetailPage'
+import ReactNativeQuizPage from '../features/quiz/ReactNativeQuizPage'
 
 function withLayout(element) {
   return <AppLayout>{element}</AppLayout>
@@ -43,7 +46,15 @@ export const router = createBrowserRouter(
     },
     {
       path: '/react-native',
-      element: withLayout(<ComingSoonPage />),
+      element: withLayout(<ReactNativeModulePage />),
+    },
+    {
+      path: '/react-native/questions/:questionId',
+      element: withLayout(<ReactNativeQuestionDetailPage />),
+    },
+    {
+      path: '/react-native/practice',
+      element: withLayout(<ReactNativeQuizPage />),
     },
     {
       path: '/settings',
